@@ -30,7 +30,7 @@ Oscillators can use sine, triangle, square, sawtooth or noise. The filter type m
 
 ## Connection reference
 
-Each matrix cell shows **. / A / B**. 
+Each matrix cell shows **Unconnected / A / B** as a Dot, Circle or Diamond icon.
 Note that **PM** below means phase modulation, shown as **FM** on the display.
 
 | From ↓ / To → | Osc | Filt | Env | Out |
@@ -41,17 +41,17 @@ Note that **PM** below means phase modulation, shown as **FM** on the display.
 | **Env** | Pitch rise / PM depth | Audio / Cutoff rise | Loop / Trigger chance | Audio / External clock |
 
 - **Audio blends.** Osc A → Filt and Osc A → Env blend from Osc 2 at zero to Osc 1 at full. Halfway is an equal blend. 
-- **Phase modulation.**. Typically Osc 1 is modulated by Osc 2. ** Filt A → Osc uses the filter output in place of Osc 2 and sets its own depth. Sending Osc 1 through the filter allows self-modulation. Osc 2 noise below 20 Hz can make the pitch jump between held random values.
+- **Phase modulation.** Typically Osc 1 is modulated by Osc 2. Filt A → Osc uses the filter output in place of Osc 2 and sets its own depth. Sending Osc 1 through the filter allows self-modulation. Osc 2 noise below 20 Hz can make the pitch jump between held random values.
 - **Ring Modulation.** Ring modulation follows phase modulation. Selected with Osc → Osc conncection B.
 - **Wave Folding.** Wavefolding follows ring modulation. Selected with Filt → Osc conncection B.
 - **Envelope.** Kbd A → Env triggers the envelope and sets its peak. Env A → Env loops after a note trigger, or starts on its own with Kbd A → Env off or at zero. The loop level controls decay of the audio return across cycles. Env B → Env sets trigger probability and defaults to 100%. The envelope can modulate pitch, PM depth or cutoff with no audio passing through it.
 - **Filter.** The filter can vary from low-pass, to band-pass, to high-pass. All can have resonance. Cutoff can be modulated by osc 2 or envelope.
-- **Glide and release.** Filt B → Env gives up to **1 second** of pitch glide. Osc B → Env varies release around its base time, from roughly **¼× to 4×** at full depth.
+- **Glide and release.** Filt B → Env gives up to 1 second of pitch glide. Osc B → Env varies release around its base time, from roughly ¼× to 4× at full depth.
 - **Patch gain.** Filt B → Out trims the entire patch, including effects. Use it to match the gain of presets. The master volume (in Presets) sets your overall listening level.
 
 ### Try a filtered keyboard patch
 
-From the startup patch, double-click **Osc → Out** to remove the drone. Then bring up these **A** routes with dial 4:
+From the startup patch, double-click **Osc → Out** to remove the drone. Then bring up these **A** (circle) routes with dial 4:
 
 1. **Osc → Filt** near full to favour Osc 1.
 2. **Filt → Env** at a comfortable level.
@@ -62,11 +62,11 @@ Play a note and adjust filter cutoff. Add **Env B → Filt** for a cutoff sweep.
 
 ## Arp, delay and sync
 
-Hold **three or more notes** to start the arp. Dials **1, 2, 3, 5, 6 and 7** then control tempo, direction, octave range, Hold, gate and subdivision. Dial 4 still edits the connection. With Hold on, releasing the notes returns the synth controls while the arp keeps playing. Hold two or more notes while it is running to bring back the arp controls.
+Press-Hold **three or more notes** to start the arp. Dials **1, 2, 3, 5, 6 and 7** then control tempo, direction, octave range, Hold, gate and subdivision. Dial 4 still edits the connection. With Hold on, releasing the notes returns the synth controls while the arp keeps playing. Hold two or more notes while it is running to bring back the arp controls.
 
 Select an **Out** column cell to set delay and reverb. The ping-pong delay starts in time with the arp and follows its tempo and can be a subdivision or multiple of the clock. The time dial selects **⅛ to 4 arp steps**, with **one step at halfway**. Delay level and feedback share a dial. Reverb has its own level dial.
 
-**Sync Out** sends a 2 PPQN clock. To follow an external pulse clock, connect it to **Sync In**, enable with **Env B → Out**, and turn the level above halfway. **E** beside the arp BPM confirms lock. The arp, delay and Sync Out follow the external tempo. They return to the internal tempo when the clock is lost or the route is switched off. External detection starts off at power-on.
+**Sync Out** sends a 2 PPQN clock. To follow an external pulse clock, connect it to **Sync In**, enable with **Env B → Out**, and turn the level above halfway. An **E** beside the arp BPM confirms lock. The arp, delay and Sync Out follow the external tempo. They return to the internal tempo when the clock is lost or the route is switched off. External detection starts off at power-on.
 
 ## Presets and Random
 
@@ -93,4 +93,4 @@ On **channel 1**, CCs **32–37** set **tempo, direction, octave range, Hold, ga
 
 ## If you hear no sound
 
-If you hear silence, check master volume and patch gain, then trace each audio send from an oscillator to Out. A filter or envelope needs an audio input as well as an output. If the path goes through Env, play a note with **Kbd A → Env** up and check **Env B → Env** trigger probability. If a dial still seems inactive, sweep through its pickup point.
+If you hear silence, check master volume and patch gain, then trace each audio send from an oscillator to Out. A filter or envelope needs an audio input as well as an output. If the path goes through Env, ensure **Kbd A → Env** up, play a note and check **Env B → Env** trigger probability. If a dial still seems inactive, sweep through its pickup point.
