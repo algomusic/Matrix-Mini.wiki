@@ -1,7 +1,6 @@
 # Matrix Mini Synth User Manual
 
-Matrix Mini is a monophonic synthesizer for the sProject board, inspired by the EMS VCS3. Its 4 × 4 patch matrix connects two oscillators, one filter, one envelope, and stereo delay and reverb. Play it with the seven touch pads or a MIDI keyboard.
-
+Matrix Mini is a monophonic synthesiser for the sProject board, inspired by the EMS VCS3. Its 4 × 4 patch matrix connects two oscillators, one filter, one envelope, and stereo delay and reverb. Control parameters with seven potentiometers and use a rotary encoder to navigate the matrix on a display. Play it with the seven touch pads or a MIDI keyboard.
 ## Getting started
 
 1. Connect the stereo output and power the Mini over USB. Leave the pads untouched during startup calibration.
