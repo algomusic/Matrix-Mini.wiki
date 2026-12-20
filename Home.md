@@ -62,7 +62,7 @@ Play a note and adjust filter cutoff. Add **Env B → Filt** for a cutoff sweep.
 
 ## Arp, delay and sync
 
-Press-Hold **three or more notes** to start the arp. Dials **1, 2, 3, 5, 6 and 7** then control tempo, direction, octave range, Hold, gate and subdivision. Dial 4 still edits the connection. With Hold on, releasing the notes returns the synth controls while the arp keeps playing. Hold two or more notes while it is running to bring back the arp controls.
+Press-Hold **three or more notes** to start the arp. Dials **1, 2, 3, 5, 6 and 7** then control tempo, direction, octave range, Hold, gate and subdivision. Direction choices are Order, Up, Up/Down, Down/Up, Down, Random and Random 2. Dial 4 still edits the connection. Gate changes apply from the next arp note. With Hold on, releasing the notes returns the synth controls while the arp keeps playing. Hold two or more notes while it is running to bring back the arp controls.
 
 Select an **Out** column cell to set delay and reverb. The ping-pong delay starts in time with the arp and follows its tempo and can be a subdivision or multiple of the clock. The time dial selects **⅛ to 4 arp steps**, with **one step at halfway**. Delay level and feedback share a dial. Reverb has its own level dial.
 
@@ -90,6 +90,23 @@ Use **channel 1** for matrix levels and **channel 2** for clicks. Channel 1 sele
 | Env | 28 | 29 | 30 | 31 |
 
 On **channel 1**, CCs **32–37** set **tempo, direction, octave range, Hold, gate time and subdivision**, in that order. CC32 scales linearly from 40 BPM at 0 to 300 BPM at 127. The tempo dial picks up the new setting before it takes over. An external clock, when locked, controls playback tempo and CC32 sets the internal fallback. On channel 1, Hold switches on at values 64–127. On **channel 2**, CC35 switches Hold **on at 127** and **off at 0**. These controls also work while the arp panel is hidden.
+
+### Controller feedback
+
+Loading a preset sends its control values over MIDI; turning a panel dial sends its updated value. Channel 1 uses the same CC16–37 assignments plus:
+
+| CC | Feedback |
+| --- | --- |
+| 7 | Master volume |
+| 38–40 | Keyboard octave, key, scale |
+| 41–46 | Osc 1 then Osc 2: octave, fine tune, waveform |
+| 47–49 | Filter cutoff, resonance, type |
+| 50–52 | Envelope attack, sustain, decay/release |
+| 53–55 | Delay time, delay level, reverb |
+| 56–71 / 72–87 | A / B connection levels, row-major |
+| 88–103 | Cell state: 0 off, 1 A, 2 B, 3 both/A focused, 4 both/B focused |
+
+Channel 2 CC35 reports Hold as 0/127. The extra assignments are output feedback only. The preset messages are sent progressively to avoid blocking playback.
 
 ## If you hear no sound
 
