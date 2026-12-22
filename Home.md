@@ -37,7 +37,7 @@ Note that **PM** below means phase modulation, shown as **FM** on the display.
 | --- | --- | --- | --- | --- |
 | **Kbd** | Osc 1 pitch / Osc 2 pitch | Key tracking / Wheel + aftertouch | Gate + peak / Velocity | Impulse / Aftertouch gain |
 | **Osc** | Osc 2 PM / Ring mod | Blend / Osc 2 cutoff | Blend / Osc 2 release | Osc 1 audio / Osc 2 audio |
-| **Filt** | Filter PM / Wavefold | Drive / Osc 1 spread | Audio / Glide | Audio / Patch gain |
+| **Filt** | Filter PM / Wavefold | Drive / Osc 1 spread | Audio / Mono Glide | Audio / Patch gain |
 | **Env** | Pitch rise / PM depth | Audio / Cutoff rise | Loop / Trigger chance | Audio / External clock |
 
 - **Audio blends.** Osc A → Filt and Osc A → Env blend from Osc 2 at zero to Osc 1 at full. Halfway is an equal blend. 
@@ -46,7 +46,7 @@ Note that **PM** below means phase modulation, shown as **FM** on the display.
 - **Wave Folding.** Wavefolding follows ring modulation. Selected with Filt → Osc conncection B.
 - **Envelope.** Kbd A → Env triggers the envelope and sets its peak. Env A → Env loops after a note trigger, or starts on its own with Kbd A → Env off or at zero. The loop level controls decay of the audio return across cycles. Env B → Env sets trigger probability and defaults to 100%. A rejected loop cycle is skipped and the loop tries again on the next cycle. The envelope can modulate pitch, PM depth or cutoff with no audio passing through it.
 - **Filter.** The filter can vary from low-pass, to band-pass, to high-pass. All can have resonance. Cutoff can be modulated by osc 2 or envelope.
-- **Glide and release.** Filt B → Env gives up to 1 second of pitch glide. Osc B → Env varies release around its base time, from roughly ¼× to 4× at full depth.
+- **Glide and release.** Filt B → Env above zero enables dual-mono glide up to 1 second. Both voices follow the newest held note (or arp step), with one voice on each stereo channel through the effects. Zero or disconnection restores normal polyphony. Osc B → Env varies release around its base time, from roughly ¼× to 4× at full depth.
 - **Patch gain.** Filt B → Out trims the entire patch, including effects. Use it to match the gain of presets. The master volume (in Presets) sets your overall listening level.
 
 ### Try a filtered keyboard patch
