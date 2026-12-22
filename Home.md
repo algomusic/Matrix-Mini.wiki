@@ -13,7 +13,7 @@ Matrix Mini is a two-voice polyphonic synthesiser for the sProject board, inspir
 Rows are sources (**Kbd, Osc, Filt, Env**). Columns are destinations (**Osc, Filt, Env, FX & Out**). The display uses **X** for Out and effects. Turn the encoder to select a cell.
 
 - An encoder click on an empty cell enables both **A** (circle) and **B** (diamond) connections, with A initally selected for editing. The next click selects B. The next click disconnects the cell. Double-click to disconnect it directly.
-- Turn **dial 4** to set the level of the focused connection. Turning it up on an empty cell creates an A-only connection.
+- Turn **dial 4** to set the level of the focused connection. Turning it up on an empty cell creates an A-only connection. For some connections with oscillators as the source the dial cross-fades between osc 1 and 2.
 - **Dials 1–3** edit the source, and **5–7** edit the destination. On **Osc → Osc**, they edit Osc 1 on the left and Osc 2 on the right. The two-letter hint identifies the focused connection.
 
 The dials use **pickup**. If a dial seems inactive after changing cells or loading a preset, turn it through the stored setting.
