@@ -1,11 +1,12 @@
 # Matrix Mini Synth User Manual
 
-Matrix Mini is a monophonic synthesiser for the sProject board, inspired by the EMS VCS3. Its 4 × 4 patch matrix connects two oscillators, one filter, one envelope, and stereo delay and reverb. Control parameters with seven potentiometers and use a rotary encoder to navigate the matrix on a display. Play it with the seven touch pads or a MIDI keyboard.
+Matrix Mini is a two-voice polyphonic synthesiser for the sProject board, inspired by the EMS VCS3. Its 4 × 4 patch matrix connects two oscillators, one filter and one envelope per voice, with shared stereo delay and reverb. Control parameters with seven potentiometers and use a rotary encoder to navigate the matrix on a display. Play it with the seven touch pads or a MIDI keyboard.
+
 ## Getting started
 
 1. Connect the stereo output and power the Mini over USB. Leave the pads untouched during startup calibration.
-2. Touch a pad. The startup patch tracks the keyboard on both oscillators and sends **Osc 1** directly to **Out**, so it drones between notes.
-3. Hold the encoder button for about one second to open **Presets**. Turn **dial 4** to set master volume. The readout runs from **v0** to **v100**. Hold the encoder again to return to the matrix.
+2. Startup recalls the factory **Init** patch. Touch a pad to set the pitch. If the output level is zero, select **Osc → Out** and turn up connection A with dial 4.
+3. Hold the encoder button for about one second to open **Presets**. Turn **dial 4** to set master volume. The readout runs from **v0** to **v99**. Hold the encoder again to return to the matrix.
 
 ## Patch and edit
 
@@ -43,7 +44,7 @@ Note that **PM** below means phase modulation, shown as **FM** on the display.
 - **Phase modulation.** Typically Osc 1 is modulated by Osc 2. Filt A → Osc uses the filter output in place of Osc 2 and sets its own depth. Sending Osc 1 through the filter allows self-modulation. Osc 2 noise below 20 Hz can make the pitch jump between held random values.
 - **Ring Modulation.** Ring modulation follows phase modulation. Selected with Osc → Osc conncection B.
 - **Wave Folding.** Wavefolding follows ring modulation. Selected with Filt → Osc conncection B.
-- **Envelope.** Kbd A → Env triggers the envelope and sets its peak. Env A → Env loops after a note trigger, or starts on its own with Kbd A → Env off or at zero. The loop level controls decay of the audio return across cycles. Env B → Env sets trigger probability and defaults to 100%. The envelope can modulate pitch, PM depth or cutoff with no audio passing through it.
+- **Envelope.** Kbd A → Env triggers the envelope and sets its peak. Env A → Env loops after a note trigger, or starts on its own with Kbd A → Env off or at zero. The loop level controls decay of the audio return across cycles. Env B → Env sets trigger probability and defaults to 100%. A rejected loop cycle is skipped and the loop tries again on the next cycle. The envelope can modulate pitch, PM depth or cutoff with no audio passing through it.
 - **Filter.** The filter can vary from low-pass, to band-pass, to high-pass. All can have resonance. Cutoff can be modulated by osc 2 or envelope.
 - **Glide and release.** Filt B → Env gives up to 1 second of pitch glide. Osc B → Env varies release around its base time, from roughly ¼× to 4× at full depth.
 - **Patch gain.** Filt B → Out trims the entire patch, including effects. Use it to match the gain of presets. The master volume (in Presets) sets your overall listening level.
@@ -59,12 +60,15 @@ From the startup patch, double-click **Osc → Out** to remove the drone. Then b
 
 Play a note and adjust filter cutoff. Add **Env B → Filt** for a cutoff sweep.
 
-## Arp, delay and sync
+## Arpeggiator
 
-Press-Hold **three or more notes** to start the arp. Dials **1, 2, 3, 5, 6 and 7** then control tempo, direction, octave range, Hold, gate and subdivision. Direction choices are Order, Up, Up/Down, Down/Up, Down, Random and Random 2. Dial 4 still edits the connection. Gate changes apply from the next arp note. With Hold on, releasing the notes returns the synth controls while the arp keeps playing. Hold two or more notes while it is running to bring back the arp controls.
+Play up to two notes together for polyphony. Press-Hold **three or more notes** to start the arpeggiator. Dials **1, 2, 3, 5, 6 and 7** then control tempo, direction, octave range, Hold, gate and subdivision. Direction choices are Order, Up, Up/Down, Down/Up, Down, Random and Random 2. Dial 4 still edits the connection and the ecoder still navigates the matrix. Gate changes apply from the next arp note. With Hold on, releasing the notes returns the synth controls while the arp keeps playing. Hold two or more notes while it is running to bring back the arp controls.
+
+## Effects
 
 Select an **Out** column cell to set delay and reverb. The ping-pong delay starts in time with the arp and follows its tempo and can be a subdivision or multiple of the clock. The time dial selects **⅛ to 4 arp steps**, with **one step at halfway**. Delay level and feedback share a dial. Reverb has its own level dial.
 
+## Sync
 **Sync Out** sends a 2 PPQN clock. To follow an external pulse clock, connect it to **Sync In**, enable with **Env B → Out**, and turn the level above halfway. An **E** beside the arp BPM confirms lock. The arp, delay and Sync Out follow the external tempo. They return to the internal tempo when the clock is lost or the route is switched off. External detection starts off at power-on.
 
 ## Presets and Random
@@ -77,7 +81,7 @@ To rename a saved user slot, open USB Serial at **115200 baud** in the Arduino I
 
 ## MIDI
 
-MIDI notes and expression default to **channel 1**. The Matrix Mini responds to pitch bend, velocity, aftertouch and mod wheel. Expression uses the relevant B routes in the table. With the arp idle, the newest held note takes priority.
+MIDI notes and expression default to **channel 1**. The Matrix Mini responds to pitch bend, velocity, aftertouch and mod wheel. Expression uses the relevant B routes in the table. With the arp idle, up to two held notes sound together. Each voice responds to its note velocity, and the strongest held key pressure controls shared aftertouch modulation.
 
 Use **channel 1** for matrix levels and **channel 2** for clicks. Channel 1 selects the matching cell and adjusts its focused A/B level with pickup. On channel 2, each message with value **127** selects and clicks the cell.
 
