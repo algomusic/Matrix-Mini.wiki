@@ -81,7 +81,7 @@ To rename a saved user slot, open USB Serial at **115200 baud** in the Arduino I
 
 ## MIDI
 
-MIDI notes and expression default to **channel 1**. The Matrix Mini responds to pitch bend, velocity, aftertouch and mod wheel. Expression uses the relevant B routes in the table. With the arp idle, up to two held notes sound together. Each voice responds to its note velocity, and the strongest held key pressure controls shared aftertouch modulation.
+The sProject board has MIDI In and out via TRS type A connectors. MIDI notes and expression default to **channel 1**. The Matrix Mini responds to pitch bend, velocity, aftertouch and mod wheel. Expression uses the relevant B routes in the table. With the arp idle, up to two held notes sound together. Each voice responds to its note velocity, and the strongest held key pressure controls shared aftertouch modulation.
 
 Use **channel 1** for matrix levels and **channel 2** for clicks. Channel 1 selects the matching cell and adjusts its focused A/B level with pickup. On channel 2, each message with value **127** selects and clicks the cell.
 
